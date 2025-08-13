@@ -1,0 +1,41 @@
+# Production Environment Configuration
+
+# Database Configuration
+database:
+  host: ${DB_HOST}
+  port: 5432
+  name: ecomm_analytics_prod
+  user: ${DB_USER}
+  password: ${DB_PASSWORD}
+
+# S3 Configuration
+s3:
+  bucket: ecomm-insights-data-prod
+  region: us-east-1
+  raw_prefix: raw/
+  processed_prefix: processed/
+  archive_prefix: archive/
+
+# Airflow Configuration
+airflow:
+  executor: CeleryExecutor
+  parallelism: 32
+  max_active_runs: 3
+  dag_concurrency: 32
+
+# Logging Configuration
+logging:
+  level: WARNING
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+
+# Data Quality Configuration
+data_quality:
+  enabled: true
+  strict_mode: true
+  alert_on_failure: true
+
+# Monitoring Configuration
+monitoring:
+  metrics_enabled: true
+  alerting_enabled: true
+  sla_miss_callback: true

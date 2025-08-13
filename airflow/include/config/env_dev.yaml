@@ -1,0 +1,35 @@
+# Development Environment Configuration
+
+# Database Configuration
+database:
+  host: localhost
+  port: 5432
+  name: ecomm_analytics_dev
+  user: airflow
+  password: airflow
+
+# S3 Configuration
+s3:
+  bucket: ecomm-insights-data-dev
+  region: us-east-1
+  raw_prefix: raw/
+  processed_prefix: processed/
+  archive_prefix: archive/
+
+# Airflow Configuration
+airflow:
+  executor: LocalExecutor
+  parallelism: 16
+  max_active_runs: 1
+  dag_concurrency: 16
+
+# Logging Configuration
+logging:
+  level: INFO
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+
+# Data Quality Configuration
+data_quality:
+  enabled: true
+  strict_mode: false
+  alert_on_failure: false
